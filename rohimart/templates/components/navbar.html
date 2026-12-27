@@ -1,0 +1,113 @@
+
+<nav class="navbar">
+
+    <!-- Logo -->
+    <div class="navbar-logo">
+        <a href="/">Rohi Mart</a>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/products/">Products</a></li>
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'add_product' %}">+ Add New</a></li>
+            <li><a href="{% url 'create_shop' %}">Create Shop</a></li>
+        {% endif %}
+
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="{% url 'shop_list' %}">Shop</a></li>
+    </ul>
+
+    <!-- Login Button -->
+    <div class="navbar-btn">
+        {% if user.is_authenticated %}
+            <a href="/logout/" class="btn">Logout</a>
+        {% else %}
+            <a href="/login/" class="btn">Login</a>
+            <a href="/register/" class="btn register">Register</a>
+        {% endif %}
+    </div>
+
+</nav>
+
+<style>
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #222;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+}
+
+.navbar-logo a {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.navbar-links a:hover {
+    color: #00bcd4;
+}
+
+.navbar-btn {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    background: #00bcd4;
+    color: white;
+    padding: 9px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #0097a7;
+}
+
+.register {
+    background: #28a745;
+}
+
+.register:hover {
+    background: #218838;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar-btn {
+        justify-content: center;
+    }
+}
+</style>

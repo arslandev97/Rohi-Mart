@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="products-section">
+    <h1 class="section-title">Our Products</h1>
+
+    <div class="products-grid">
+        {% for product in products %}
+            <a href="{% url 'product_detail' product.pk %}" style="text-decoration: none; color: inherit;">
+                <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                {% else %}
+                    <div class="no-img">No Image</div>
+                {% endif %}
+
+                <div class="product-info">
+                    <span class="product-category">{{ product.category|default:"General" }}</span>
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-desc">{{ product.description|truncatewords:15 }}</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. {{ product.price }}</span>
+                        <span class="product-stock">Stock: {{ product.stock }}</span>
+                    </div>
+                </div>
+            </div>
+            </a>
+        {% empty %}
+            <p>Abhi koi product add nahi hua.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.products-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #222;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+.product-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+}
+.product-card:hover {
+    transform: translateY(-4px);
+}
+.product-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.no-img {
+    width: 100%;
+    height: 200px;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+.product-info {
+    padding: 16px;
+}
+.product-category {
+    font-size: 12px;
+    color: #0097a7;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.product-info h3 {
+    margin: 6px 0 8px;
+    font-size: 18px;
+    color: #222;
+}
+.product-desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 14px;
+}
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 10px;
+}
+.product-price {
+    font-weight: bold;
+    font-size: 16px;
+    color: #222;
+}
+.product-stock {
+    font-size: 13px;
+    color: #28a745;
+}
+</style>
+{% endblock %}

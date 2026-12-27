@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}All Shops{% endblock %}
+
+{% block content %}
+<div class="shops-section">
+    <h1 class="section-title">Explore Shops</h1>
+
+    <div class="shops-grid">
+        {% for shop in shops %}
+            <a href="{% url 'shop_detail' shop.pk %}" style="text-decoration: none; color: inherit;">
+                <div class="shop-card">
+                    {% if shop.logo %}
+                        <img src="{{ shop.logo.url }}" alt="{{ shop.name }}" class="shop-logo">
+                    {% else %}
+                        <div class="no-logo">{{ shop.name|first|upper }}</div>
+                    {% endif %}
+                    <div class="shop-info">
+                        <h3>{{ shop.name }}</h3>
+                        <p class="shop-owner">By {{ shop.owner.username }}</p>
+                        <p class="shop-desc">{{ shop.description|truncatewords:15|default:"No description added." }}</p>
+                        <span class="product-count">{{ shop.products.count }} Products</span>
+                    </div>
+                </div>
+            </a>
+        {% empty %}
+            <p>Abhi koi shop register nahi hui.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.shops-section { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+.section-title { text-align: center; margin-bottom: 30px; color: #222; }
+.shops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.shop-card { background: #fff; border: 1px solid #eee; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: transform 0.2s; text-align: center; padding: 20px; }
+.shop-card:hover { transform: translateY(-4px); }
+.shop-logo { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 2px solid #00bcd4; }
+.no-logo { width: 90px; height: 90px; border-radius: 50%; background: #00bcd4; color: #fff; font-size: 32px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+.shop-info h3 { margin: 0 0 6px; color: #222; }
+.shop-owner { font-size: 13px; color: #888; margin-bottom: 10px; }
+.shop-desc { font-size: 14px; color: #555; margin-bottom: 14px; }
+.product-count { display: inline-block; background: #e0f7fa; color: #007c91; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+</style>
+{% endblock %}

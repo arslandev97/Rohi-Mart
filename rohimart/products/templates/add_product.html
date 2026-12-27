@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Add Product to {{ request.user.shop.name }}</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="submit-btn">Add Product</button>
+    </form>
+</div>
+
+<style>
+.form-container { max-width: 500px; margin: 40px auto; padding: 30px; background: #fff; border: 1px solid #eee; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.form-container h2 { text-align: center; margin-bottom: 20px; }
+.form-container input, .form-container textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+.submit-btn { width: 100%; padding: 12px; background: #28a745; color: #fff; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+.submit-btn:hover { background: #218838; }
+</style>
+{% endblock %}
